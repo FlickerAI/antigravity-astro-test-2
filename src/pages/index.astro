@@ -1,0 +1,100 @@
+---
+const title = "Welcome to Astro";
+const description = "Build faster websites with less client-side JavaScript.";
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+		<style>
+			:root {
+				--accent: #ff5d01;
+				--accent-gradient: linear-gradient(45deg, var(--accent), #ff9e00 30%, white 60%);
+				--bg-dark: #0a0a0b;
+				--text-light: #f6f6f6;
+			}
+			html {
+				font-family: 'Inter', system-ui, sans-serif;
+				background-color: var(--bg-dark);
+				color: var(--text-light);
+			}
+			body {
+				margin: 0;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				min-height: 100vh;
+				overflow: hidden;
+				padding: 2rem;
+			}
+			main {
+				text-align: center;
+				max-width: 800px;
+				position: relative;
+			}
+			.glow {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				width: 500px;
+				height: 500px;
+				background: radial-gradient(circle, rgba(255, 93, 1, 0.15) 0%, rgba(10, 10, 11, 0) 70%);
+				z-index: -1;
+				filter: blur(40px);
+			}
+			h1 {
+				font-size: 5rem;
+				font-weight: 900;
+				line-height: 1;
+				margin-bottom: 0.5em;
+				background: var(--accent-gradient);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+				background-size: 400%;
+				background-position: 0%;
+				animation: gradient 5s ease infinite;
+			}
+			p {
+				font-size: 1.25rem;
+				opacity: 0.8;
+				margin-bottom: 2rem;
+			}
+			.btn {
+				display: inline-block;
+				padding: 1rem 2rem;
+				background: var(--text-light);
+				color: var(--bg-dark);
+				text-decoration: none;
+				border-radius: 50px;
+				font-weight: 700;
+				transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+			}
+			.btn:hover {
+				transform: scale(1.05);
+				box-shadow: 0 10px 30px rgba(255, 93, 1, 0.4);
+			}
+			@keyframes gradient {
+				0% { background-position: 0% 50%; }
+				50% { background-position: 100% 50%; }
+				100% { background-position: 0% 50%; }
+			}
+		</style>
+	</head>
+	<body>
+		<div class="glow"></div>
+		<main>
+			<h1>Astro</h1>
+			<p>{description}</p>
+			<a href="https://docs.astro.build/" class="btn">Explore Docs</a>
+		</main>
+	</body>
+</html>
